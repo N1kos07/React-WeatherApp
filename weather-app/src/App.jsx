@@ -6,6 +6,7 @@ function App() {
   const [city, setCity] = useState('')
   const [weather, setWeather] = useState(null)
   const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   async function handleSearch(event) {
     event.preventDefault()
@@ -24,6 +25,8 @@ function App() {
       units: 'metric',
     })
 
+    setIsLoading(true)
+
     try {
       const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?${params}`)
 
@@ -35,6 +38,8 @@ function App() {
       setWeather(await response.json())
     } catch {
       setError('Could not connect. Try again.')
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -53,11 +58,16 @@ function App() {
           />
         </label>
 
-        <button type="submit">Search</button>
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? 'Searching…' : 'Search'}
+        </button>
+
       </form>
+
       {error && <p role="alert">{error}</p>}
 
       {weather && <WeatherCard weather={weather} />}
+      
     </main>
   )
 }

@@ -51,8 +51,17 @@
   cursor: pointer;
 }
 
-.weather-app button:hover {
+.weather-app button:not(:disabled):hover {
   background: #c6edff;
+}
+
+.weather-app button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.weather-app [role='alert'] {
+  color: #ffc4bf;
 }
 
 .weather-card {
