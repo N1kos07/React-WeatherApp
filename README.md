@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Weather Forecast App
 
 A React app that looks up current weather by city using the OpenWeatherMap API.
@@ -42,3 +43,21 @@ The `VITE_` key is available to browser code, so this setup is intended for loca
 | `src/App.css`, `src/index.css` | Style the search form and weather card, including a responsive layout and reduced-motion support. |
 
 React renders the interface, Vite runs the development server and builds the app, and OpenWeatherMap provides the weather data. Run `npm run lint` to check the code with Oxlint or `npm run build` to create a build in `dist/`.
+=======
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+>>>>>>> 4a9a2017e3ee76dc8297c6f5aae3b46bc6ab4ec4
