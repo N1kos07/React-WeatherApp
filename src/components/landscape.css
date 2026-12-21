@@ -1,0 +1,36 @@
+.landscape, .current::after, .fall { position: absolute; inset: 0; pointer-events: none }
+.landscape { z-index: -2; overflow: hidden }
+.landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 47%;
+  animation: develop .6s ease-out;
+}
+@keyframes develop { from { opacity: .45 } }
+.current::after {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(4 19 35 / .6), transparent 25%, transparent 60%, rgb(4 19 32 / .68)),
+    linear-gradient(to right, rgb(4 20 36 / .46), rgb(4 20 33 / .34) 37%, transparent 62%);
+}
+[data-scene=clear] .landscape img { filter: saturate(1.12) }
+[data-scene=storm] .landscape img { filter: contrast(1.08) brightness(.76) }
+[data-scene=mist] .landscape img { filter: saturate(.55) contrast(.72) }
+[data-scene=cloudy] .landscape img { filter: contrast(.88) brightness(1.08) }
+[data-time=night]:not([data-scene=partly], [data-scene=clear]) .landscape { filter: brightness(.64) hue-rotate(18deg) }
+.fall {
+  inset: -60% -25% 0;
+  opacity: .24;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='124' height='114'%3E%3Cpath stroke='white' stroke-width='.9' d='M18 6l-4 14m37 28-7 24m60 7-5 17m-20-87-2 8M2 76l-6 20M42 98l-3 11M89 44l-2 7'/%3E%3C/svg%3E");
+  animation: rain .65s linear 7;
+}
+[data-scene=snow] .fall {
+  background: radial-gradient(circle,white 1px, transparent 2px) 0 0/48px 63px,
+    radial-gradient(circle,white 1.5px,transparent 3px) 0 0/89px 117px;
+  animation: snow 4.5s ease-out;
+  opacity: .52;
+}
+@keyframes rain { to { transform: translate(-31px,114px) } }
+@keyframes snow { to { transform: translate(48px,180px) } }
