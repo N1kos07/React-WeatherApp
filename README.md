@@ -84,4 +84,4 @@ I started this project to learn React. Building the weather app helped me unders
 
 I then used AI to redesign the interface and add features such as city autocomplete, saved locations, and a five-day forecast.
 
-You can find the version I built myself (pre AI-redesign) on the original-weather-app branch.
+You can find the version I built myself (pre AI-redesign) on the [original-weather-app branch](https://github.com/N1kos07/React-WeatherApp/tree/original-weather-app).
