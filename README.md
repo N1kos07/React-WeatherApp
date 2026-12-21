@@ -1,43 +1,58 @@
-<<<<<<< HEAD
-# Weather Forecast App
+# Weather Forecast App – Original Implementation
 
-A React app that looks up current weather by city using the OpenWeatherMap API.
+This branch contains my original implementation of a weather forecasting app, which I built while learning React. An AI-enhanced version of this project, Daybreak, is available on the [main branch](https://github.com/N1kos07/React-WeatherApp/tree/main).
+
+The app retrieves current weather data for a given city using the OpenWeatherMap API.
 
 ## Features
 
-- Search by city name using the Search button or Enter.
+- Search for a city using the Search button or Enter.
 - View the current temperature, humidity, and wind speed.
-- Switch the temperature between Celsius and Fahrenheit without making another API request.
-- See loading feedback and messages for invalid input, unknown cities, or failed requests.
+- Switch between Celsius and Fahrenheit without making another API request.
+- Display loading feedback and error messages for invalid input, unknown cities, or failed requests.
+- Responsive design for desktop and mobile devices.
 
-## Run locally
+## Technologies Used
 
-Use Node.js 20.19 or later in the Node 20 release line, or Node.js 22.12 or later. You also need an [OpenWeatherMap API key](https://home.openweathermap.org/api_keys).
+- React
+- JavaScript
+- Vite
+- CSS
+- OpenWeatherMap API
 
-1. Open the repository folder containing `package.json` and install the dependencies.
+## Run Locally
+
+Make sure you have Node.js 20.19+ or 22.12+ and an [OpenWeatherMap API key](https://home.openweathermap.org/api_keys).
+
+1. Open the project folder containing `package.json` and install the dependencies.
 
    ```sh
    npm ci
    ```
 
-2. Create `.env.local` next to `package.json` and replace the placeholder with your own key.
+2. Create a `.env.local` file next to `package.json` and add your API key.
 
    ```env
    VITE_OPENWEATHER_API_KEY=your_key_here
    ```
 
-3. Start the development server and open the local URL printed by Vite.
+3. Start the development server.
 
    ```sh
    npm run dev
    ```
 
-The `VITE_` key is available to browser code, so this setup is intended for local testing. For a public deployment, keep the key in a server-side environment variable and have the app call a server endpoint for weather data.
+4. Open the local URL displayed in the terminal.
 
-## How the code is organized
+Environment variables prefixed with `VITE_` are accessible to browser code. This setup is intended for local development. For public deployment, the API key should be stored server-side, with weather requests handled through a server endpoint.
+
+## Project Structure
 
 | File | Purpose |
 | --- | --- |
-| `src/App.jsx` | Handles city input, requests current weather, and manages loading and error states. |
-| `src/WeatherCard.jsx` | Displays the weather result and converts the temperature when the unit changes. |
-| `src/App.css`, `src/index.css` | Style the search form and weather card, including a responsive layout and reduced-motion support. |
+| `src/App.jsx` | Handles city input, API requests, loading states, and errors. |
+| `src/WeatherCard.jsx` | Displays weather information and handles temperature unit conversion. |
+| `src/App.css` | Styles the search form and weather card. |
+| `src/index.css` | Defines global styles. |
+
+*[← Return to Daybreak (main branch)](https://github.com/N1kos07/React-WeatherApp/tree/main)*
